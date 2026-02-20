@@ -1,0 +1,85 @@
+/* Paleta de Colores 2026 - Modern Emerald */
+:root {
+    --primary: #10b981;
+    --primary-dark: #059669;
+    --bg-soft: #f8fafc;
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --text-main: #1e293b;
+}
+
+body {
+    background: radial-gradient(circle at top right, #f0fdf4, #f8fafc);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* Efecto Glassmorphism en Tarjetas */
+.card {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Botones Premium */
+.btn-success {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-weight: 600;
+}
+
+/* --- AQUÍ ESTÁN LAS LÍNEAS DE LOS BOTONES QUE FALTABAN --- */
+.btn-edit {
+    background-color: #0d6efd !important; /* Azul Profesional */
+    color: white !important;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+}
+
+.btn-delete {
+    background-color: #dc3545 !important; /* Rojo Profesional */
+    color: white !important;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+}
+/* -------------------------------------------------------- */
+
+/* Navegación Minimalista */
+.navbar {
+    background: rgba(15, 23, 42, 0.9) !important;
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+}
+
+.nav-link.active {
+    color: var(--primary) !important;
+}
+
+/* --- AQUÍ ESTÁ EL FOOTER QUE COMBINA CON LA NAVBAR --- */
+footer {
+    background-color: #0f172a !important; 
+    color: #ffffff !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2rem 0;
+}
+
+footer a {
+    color: #10b981 !important;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}

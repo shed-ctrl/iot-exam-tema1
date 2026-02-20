@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoreo - IoT Greenhouse</title>
+    
+ <link rel="icon" href="assets/img/icon.png" type="image/png">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .dot { height: 25px; width: 25px; border-radius: 50%; display: inline-block; }
+        .bg-on { background-color: #28a745; box-shadow: 0 0 10px #28a745; }
+        .bg-off { background-color: #dc3545; }
+        .monitor-card { transition: transform 0.3s ease; }
+        .monitor-card:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body class="bg-dark text-white">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black shadow mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🌿 Greenhouse IoT</a>
+            <div class="navbar-nav ms-auto">
+               <a class="nav-link active" href="index.html">
+<i class="bi bi-gear-fill"></i> Administración
+</a>
+
+<a class="nav-link" href="control.html">
+<i class="bi bi-toggles"></i> Controlar
+</a>
+
+<a class="nav-link" href="monitor.html">
+<i class="bi bi-graph-up"></i> Monitoreo
+</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold">Panel de Monitoreo en Tiempo Real</h1>
+            <p class="text-muted">Actualización automática cada 2 segundos</p>
+        </div>
+        
+        <div class="row g-4 mb-5" id="statusGrafico">
+            </div>
+
+        <div class="card bg-secondary text-white shadow border-0">
+            <div class="card-header bg-dark border-bottom border-secondary py-3">
+                <h5 class="m-0"><i class="bi bi-clock-history"></i> Últimos 10 Estatus de Dispositivos</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped m-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Dispositivo</th>
+                                <th>Tipo</th>
+                                <th>Estatus</th>
+                                <th class="pe-4">Última Actualización</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaMonitor"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+
+        <p class="fw-bold mb-1">Proyecto desarrollado por: Shedlie Moussignac</p>
+
+        <p class="mb-1">
+            <i class="bi bi-envelope-fill"></i>
+            <a href="mailto:gaspardshedmia@gmail.com" class="text-success">
+                gaspardshedmia@gmail.com
+            </a>
+        </p>
+
+        <p class="mb-1">
+            <i class="bi bi-linkedin"></i>
+            <a href="https://www.linkedin.com/in/shedlie-moussignac-595b493a8/" class="text-success" target="_blank">
+                LinkedIn Profesional
+            </a>
+        </p>
+
+        <p class="mb-1">
+            <i class="bi bi-github"></i>
+            <a href="https://github.com/shed-ctrl" class="text-success" target="_blank">
+                GitHub
+            </a>
+        </p>
+
+    </div>
+</footer>
+
+    <script>
+        const URL_API = "https://698a1bc4c04d974bc6a16911.mockapi.io/api/v1/devices";
+
+        async function actualizarPagina() {
+            try {
+                const response = await fetch(URL_API);
+                const dispositivos = await response.json();
+
+                // 1. Dibujar Estatus Gráfico
+                const contenedorGrafico = document.getElementById('statusGrafico');
+                contenedorGrafico.innerHTML = "";
+                dispositivos.forEach(dev => {
+                    const colorClase = dev.status ? 'bg-on' : 'bg-off';
+                    contenedorGrafico.innerHTML += `
+                        <div class="col-md-3">
+                            <div class="card bg-dark border-secondary p-3 monitor-card h-100 text-center">
+                                <span class="dot ${colorClase} mx-auto mb-2"></span>
+                                <h6 class="text-white">${dev.name}</h6>
+                                <small class="${dev.status ? 'text-success' : 'text-danger'} fw-bold">
+                                    ${dev.status ? 'ENCENDIDO' : 'APAGADO'}
+                                </small>
+                            </div>
+                        </div>`;
+                });
+
+                // 2. Dibujar Tabla (Últimos 10 registros)
+                const tabla = document.getElementById('tablaMonitor');
+                tabla.innerHTML = "";
+                dispositivos.slice(-10).reverse().forEach(dev => {
+                    tabla.innerHTML += `
+                        <tr>
+                            <td class="ps-4">${dev.name}</td>
+                            <td>${dev.type}</td>
+                            <td>
+                                <span class="badge ${dev.status ? 'bg-success' : 'bg-danger'}">
+                                    ${dev.status ? 'ON' : 'OFF'}
+                                </span>
+                            </td>
+                            <td class="pe-4">${new Date(dev.last_update).toLocaleString()}</td>
+                        </tr>`;
+                });
+            } catch (error) {
+                console.error("Error al obtener datos:", error);
+            }
+        }
+
+        // Tasa de refresco de 2 segundos (Regla de negocio 2026)
+        setInterval(actualizarPagina, 2000);
+        actualizarPagina(); 
+    </script>
+</body>
+</html>
